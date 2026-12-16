@@ -16,7 +16,12 @@ app.secret_key = os.getenv("SECRET_KEY")
 if not app.secret_key:
     raise RuntimeError("SECRET_KEY is missing from .env")
 
-trusted_hosts = ["localhost", "127.0.0.1"]
+trusted_hosts = [
+    "localhost",
+    "127.0.0.1",
+    "spectrixlabs.site",
+    "www.spectrixlabs.site"
+]
 
 render_hostname = os.getenv("RENDER_EXTERNAL_HOSTNAME")
 if render_hostname:
