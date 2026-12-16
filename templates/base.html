@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Spectrix Labs | Build. Automate. Secure.{% endblock %}</title>
+    <meta name="description" content="{% block description %}Spectrix Labs builds modern websites, custom software, automation and secure digital solutions.{% endblock %}">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='images/Neon SPECTRIX Labs Logo.png') }}">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a href="{{ url_for('home') }}" class="brand">
+            <img
+                src="{{ url_for('static', filename='images/Neon SPECTRIX Labs Logo.png') }}"
+                alt="Spectrix Labs"
+                class="header-logo"
+            >
+        </a>
+
+        <nav>
+            <a href="{{ url_for('home') }}" class="{% if request.path == '/' %}active{% endif %}">Home</a>
+            <a href="{{ url_for('about') }}" class="{% if request.path == '/about' %}active{% endif %}">About</a>
+            <a href="{{ url_for('services') }}" class="{% if request.path == '/services' %}active{% endif %}">Services</a>
+            <a href="{{ url_for('portfolio') }}" class="{% if request.path == '/portfolio' %}active{% endif %}">Portfolio</a>
+            <a href="{{ url_for('contact') }}" class="{% if request.path == '/contact' %}active{% endif %}">Contact</a>
+        </nav>
+
+        <a href="{{ url_for('contact') }}" class="header-cta">Let's Talk ↗</a>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+
+            <div class="footer-brand">
+                <h2>SPECTRIX LABS</h2>
+                <p>Engineering modern digital solutions for businesses ready to grow, automate and secure their operations.</p>
+                <strong>BUILD. AUTOMATE. SECURE.</strong>
+            </div>
+
+            <div class="footer-links">
+                <h3>Explore</h3>
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('about') }}">About Us</a>
+                <a href="{{ url_for('services') }}">Our Services</a>
+                <a href="{{ url_for('portfolio') }}">Portfolio</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Get Started</h3>
+                <a href="{{ url_for('contact') }}">Start a Project</a>
+                <a href="{{ url_for('contact') }}">Contact Us</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Spectrix Labs. All rights reserved.</p>
+            <p>Technology Without Limits.</p>
+        </div>
+    </footer>
+
+    <a
+        href="https://wa.me/2349075754334?text=Hello%20Spectrix%20Labs%2C%20I%20would%20like%20to%20make%20an%20enquiry."
+        class="whatsapp-float"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with Spectrix Labs on WhatsApp"
+    >
+        <span class="whatsapp-float-icon">☏</span>
+        <span>Chat with us</span>
+    </a>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+    {% block extra_scripts %}{% endblock %}
+
+</body>
+</html>

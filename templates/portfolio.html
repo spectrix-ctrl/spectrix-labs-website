@@ -1,0 +1,267 @@
+
+{% extends "base.html" %}
+
+{% block title %}Our Portfolio | Spectrix Labs{% endblock %}
+
+{% block description %}Explore projects and digital solutions developed by Spectrix Labs, including web applications, business platforms and automation solutions.{% endblock %}
+
+{% block content %}
+
+<!-- PORTFOLIO HERO -->
+<section class="portfolio-hero">
+
+    <div class="container">
+
+        <span class="section-tag">OUR WORK</span>
+
+        <h1>
+            Ideas Engineered Into
+            <span>Digital Solutions.</span>
+        </h1>
+
+        <p>
+            Explore selected projects that demonstrate our approach
+            to building modern websites, intelligent applications
+            and practical digital solutions.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- PORTFOLIO PROJECTS -->
+<section class="portfolio-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="section-tag">FEATURED PROJECTS</span>
+
+            <h2>Projects That Demonstrate Our Capabilities</h2>
+
+            <p>
+                A look at the applications and solutions we have
+                developed and the technologies behind them.
+            </p>
+
+        </div>
+
+
+        <div class="portfolio-grid">
+
+
+            <!-- PROJECT 1: OLAT PHONES AND GADGETS -->
+            <article class="portfolio-card">
+
+                <div class="portfolio-gallery">
+
+                    <div class="portfolio-image">
+                        <img
+                            src="{{ url_for('static', filename='images/olat-portfolio.png') }}"
+                            alt="OLAT ecommerce homepage"
+                        >
+                    </div>
+
+                    <div class="portfolio-image">
+                        <img
+                            src="{{ url_for('static', filename='images/olat-product-details.png') }}"
+                            alt="OLAT product details page"
+                        >
+                    </div>
+
+                    <div class="portfolio-image">
+                        <img
+                            src="{{ url_for('static', filename='images/olat-checkout.png') }}"
+                            alt="OLAT shopping cart and checkout"
+                        >
+                    </div>
+
+                    <div class="portfolio-image">
+                        <img
+                            src="{{ url_for('static', filename='images/olat-admin.png') }}"
+                            alt="OLAT admin dashboard"
+                        >
+                    </div>
+
+                </div>
+
+
+                <div class="portfolio-content">
+
+                    <span class="portfolio-category">
+                        E-COMMERCE / WEB APPLICATION
+                    </span>
+
+                    <h3>OLAT Phones and Gadgets</h3>
+
+                    <p>
+                        A full-stack e-commerce platform built to
+                        support online product sales, inventory
+                        management and customer operations.
+                    </p>
+
+                    <div class="portfolio-tech">
+                        <span>Python</span>
+                        <span>Flask</span>
+                        <span>SQLite</span>
+                        <span>HTML & CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+
+
+                    <div class="project-highlights">
+
+                        <h3>Project Highlights</h3>
+
+                        <ul>
+                            <li>Product and inventory management</li>
+                            <li>Customer registration and authentication</li>
+                            <li>Shopping cart and order management</li>
+                            <li>Admin dashboard</li>
+                            <li>Responsive user interface</li>
+                            <li>Application security protections</li>
+                        </ul>
+
+                        <p class="project-note">
+                            Advanced features such as online payments,
+                            order tracking, automated invoices and
+                            customer engagement tools can be
+                            customized based on each client's
+                            business requirements.
+                        </p>
+
+                    </div>
+
+                    <a href="{{ url_for('contact') }}" class="btn btn-primary">
+                        Discuss a Similar Project
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROJECT 2: SWIFTROUTE LOGISTICS -->
+            <article class="portfolio-card">
+
+                <div class="portfolio-gallery">
+
+                    <div class="portfolio-image">
+                        <img
+                            src="{{ url_for('static', filename='images/swiftroute-homepage.png') }}"
+                            alt="SwiftRoute Logistics homepage"
+                        >
+                    </div>
+
+                    <div class="portfolio-image">
+                        <img
+                            src="{{ url_for('static', filename='images/swiftroute-services.png') }}"
+                            alt="SwiftRoute Logistics services page"
+                        >
+                    </div>
+
+                    <div class="portfolio-image">
+                        <img
+                            src="{{ url_for('static', filename='images/swiftroute-tracking.png') }}"
+                            alt="SwiftRoute shipment tracking demonstration"
+                        >
+                    </div>
+
+                    <div class="portfolio-image">
+                        <img
+                            src="{{ url_for('static', filename='images/swiftroute-contact.png') }}"
+                            alt="SwiftRoute contact page"
+                        >
+                    </div>
+
+                </div>
+
+
+                <div class="portfolio-content">
+
+                    <span class="portfolio-category">
+                        LOGISTICS / BUSINESS WEBSITE
+                    </span>
+
+                    <h3>SwiftRoute Logistics</h3>
+
+                    <p>
+                        A modern logistics website concept designed
+                        to demonstrate professional business
+                        presentation, service showcases and
+                        interactive shipment tracking.
+                    </p>
+
+                    <div class="portfolio-tech">
+                        <span>Python</span>
+                        <span>Flask</span>
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                    </div>
+
+
+                    <div class="project-highlights">
+
+                        <h3>Project Highlights</h3>
+
+                        <ul>
+                            <li>Professional business website design</li>
+                            <li>Responsive multi-page layout</li>
+                            <li>Logistics services presentation</li>
+                            <li>Interactive shipment tracking demo</li>
+                            <li>Frontend contact enquiry interface</li>
+                            <li>Consistent branding and navigation</li>
+                        </ul>
+
+                        <p class="project-note">
+                            SwiftRoute Logistics is a conceptual
+                            demonstration project developed by
+                            Spectrix Labs. Tracking records and
+                            contact functionality use demonstration
+                            data.
+                        </p>
+
+                    </div>
+
+                    <a href="{{ url_for('contact') }}" class="btn btn-primary">
+                        Discuss a Similar Project
+                    </a>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PORTFOLIO CTA -->
+<section class="portfolio-cta">
+
+    <div class="container">
+
+        <span class="section-tag">HAVE A PROJECT IN MIND?</span>
+
+        <h2>Let's Build Something Exceptional.</h2>
+
+        <p>
+            Tell us about your idea. Let's explore how technology
+            can help bring it to life.
+        </p>
+
+        <a href="{{ url_for('contact') }}" class="btn btn-primary">
+            Start a Project
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

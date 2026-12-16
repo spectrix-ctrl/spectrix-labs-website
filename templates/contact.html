@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us | Spectrix Labs{% endblock %}
+
+{% block description %}Contact Spectrix Labs for web development, Python solutions, AI automation and cybersecurity services.{% endblock %}
+
+{% block content %}
+
+<section class="contact-hero">
+    <span>LET'S BUILD SOMETHING GREAT</span>
+    <h1>Let's Talk About Your <strong>Next Project.</strong></h1>
+    <p>
+        Have an idea, a business challenge or a project in mind?
+        Get in touch with Spectrix Labs. We'd love to hear from you.
+    </p>
+</section>
+
+<section class="contact-section">
+
+    <div class="contact-info">
+        <h2>Get In Touch</h2>
+        <p>
+            Tell us what you need. We'll review your enquiry
+            and get back to you.
+        </p>
+
+        <div class="contact-detail">
+            <span>Email</span>
+            <a href="mailto:spectrixlabs@gmail.com">
+                spectrixlabs@gmail.com
+            </a>
+        </div>
+
+        <div class="contact-detail">
+            <span>WhatsApp</span>
+            <a href="https://wa.me/2349075754334" target="_blank" rel="noopener noreferrer">
+                +234 907 575 4334
+            </a>
+        </div>
+
+        <a class="whatsapp-button"
+           href="https://wa.me/2349075754334?text=Hello%20Spectrix%20Labs%2C%20I%20would%20like%20to%20make%20an%20enquiry."
+           target="_blank"
+           rel="noopener noreferrer">
+            Chat With Us on WhatsApp
+        </a>
+    </div>
+
+    <div class="contact-form-wrapper">
+        <h2>Send Us a Message</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form action="{{ url_for('contact') }}" method="POST">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name"
+                   maxlength="100" autocomplete="name"
+                   placeholder="Enter your name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email"
+                   maxlength="254" autocomplete="email"
+                   placeholder="Enter your email" required>
+
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject"
+                   maxlength="150"
+                   placeholder="What is your enquiry about?" required>
+
+            <label for="message">Your Message</label>
+            <textarea id="message" name="message"
+                      rows="6" maxlength="5000"
+                      placeholder="Tell us about your project..."
+                      required></textarea>
+
+            <button type="submit">Send Message</button>
+
+        </form>
+    </div>
+
+</section>
+
+{% endblock %}

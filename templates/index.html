@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+
+{% block title %}Spectrix Labs | Build. Automate. Secure.{% endblock %}
+
+{% block description %}Spectrix Labs builds modern websites, custom software, Python automation and secure digital solutions for growing businesses.{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <p>ENGINEERING. INTELLIGENCE. SECURITY.</p>
+
+        <h1>
+            Engineering the
+            <span>Future of Digital</span>
+            Business.
+        </h1>
+
+        <p>
+            We build modern websites, develop intelligent AI-powered systems,
+            automate business operations and deliver secure digital solutions
+            that help businesses grow and operate smarter.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="{{ url_for('contact') }}" class="btn btn-primary">
+                Start a Project ↗
+            </a>
+
+            <a href="{{ url_for('portfolio') }}" class="btn btn-secondary">
+                Explore Our Work
+            </a>
+
+        </div>
+
+        <div class="hero-trust">
+            <span>✦ Modern Engineering</span>
+            <span>✦ Smart Automation</span>
+            <span>✦ Security Focused</span>
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+        <div class="hero-logo-container">
+            <img
+                src="{{ url_for('static', filename='images/Spectrix Labs Futuristic Blue Logo.png') }}"
+                alt="Spectrix Labs Digital Innovation"
+                class="hero-logo">
+        </div>
+
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES SECTION -->
+<section class="services">
+
+    <div class="section-heading">
+        <p>WHAT WE DO</p>
+        <h2>Technology That Moves Business Forward.</h2>
+        <span>We combine modern engineering, intelligent automation and security to help businesses grow.</span>
+    </div>
+
+    <div class="service-grid">
+
+        <div class="service-card">
+            <span class="service-number">01</span>
+            <h3>Web Development</h3>
+            <p>Professional business websites, e-commerce platforms and custom web applications designed for performance, usability and growth.</p>
+            <a href="{{ url_for('services') }}">Explore Service ↗</a>
+        </div>
+
+        <div class="service-card">
+            <span class="service-number">02</span>
+            <h3>AI & Business Automation</h3>
+            <p>AI-powered chatbots, intelligent workflows, automated customer support and business process automation that save time and improve efficiency.</p>
+            <a href="{{ url_for('services') }}">Explore Service ↗</a>
+        </div>
+
+        <div class="service-card">
+            <span class="service-number">03</span>
+            <h3>Python Development</h3>
+            <p>Custom software, backend systems, API integrations and Python-powered tools built to solve practical business challenges.</p>
+            <a href="{{ url_for('services') }}">Explore Service ↗</a>
+        </div>
+
+        <div class="service-card">
+            <span class="service-number">04</span>
+            <h3>Cybersecurity</h3>
+            <p>Security-conscious application development, vulnerability assessments and practical protection for business applications.</p>
+            <a href="{{ url_for('services') }}">Explore Service ↗</a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WHY CHOOSE US -->
+<section class="services why-section">
+
+    <div class="section-heading">
+        <p>WHY SPECTRIX LABS</p>
+        <h2>Built Around Your Business Goals.</h2>
+        <span>
+            Technology should do more than look impressive.
+            It should deliver meaningful results.
+        </span>
+    </div>
+
+    <div class="service-grid">
+
+        <div class="service-card">
+            <span class="service-number">01</span>
+            <h3>Modern Engineering</h3>
+            <p>
+                We build functional, scalable digital solutions
+                using modern technologies and thoughtful
+                development practices.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <span class="service-number">02</span>
+            <h3>Security First</h3>
+            <p>
+                We consider security, reliability and responsible
+                development throughout the project lifecycle.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <span class="service-number">03</span>
+            <h3>Business Focus</h3>
+            <p>
+                Every solution starts with understanding your
+                business needs and finding practical ways
+                technology can help.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WORK PROCESS -->
+<section class="services process-section">
+
+    <div class="section-heading">
+        <p>OUR APPROACH</p>
+        <h2>From Idea to Impact.</h2>
+        <span>
+            A clear, collaborative process from the first
+            conversation to final delivery.
+        </span>
+    </div>
+
+    <div class="service-grid">
+
+        <div class="service-card">
+            <span class="service-number">01</span>
+            <h3>Discover</h3>
+            <p>
+                We understand your goals, challenges and
+                project requirements.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <span class="service-number">02</span>
+            <h3>Plan</h3>
+            <p>
+                We define the right strategy, features
+                and technologies for your project.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <span class="service-number">03</span>
+            <h3>Build & Deliver</h3>
+            <p>
+                We develop, test and deliver a solution
+                focused on quality and usability.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+<section class="services cta-section">
+
+    <div class="section-heading">
+        <p>YOUR NEXT BIG IDEA STARTS HERE</p>
+
+        <h2>Have a Project in Mind?</h2>
+
+        <span>
+            Let's turn your ideas into powerful digital solutions.
+        </span>
+
+        <div class="hero-buttons cta-buttons">
+            <a href="{{ url_for('contact') }}" class="btn btn-primary">
+                Start a Conversation ↗
+            </a>
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}

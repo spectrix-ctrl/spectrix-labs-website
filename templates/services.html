@@ -1,0 +1,269 @@
+
+{% extends "base.html" %}
+
+{% block title %}Our Services | Spectrix Labs{% endblock %}
+
+{% block description %}Explore Spectrix Labs services including web development, AI automation, Python software development and cybersecurity.{% endblock %}
+
+{% block content %}
+
+<!-- SERVICES HERO -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <p>WHAT WE DO</p>
+
+        <h1>
+            Digital Solutions.
+            <span>Intelligent Results.</span>
+        </h1>
+
+        <p>
+            From modern websites and custom software to AI-powered
+            automation and cybersecurity, we help businesses
+            solve problems through practical technology.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="/contact" class="btn btn-primary">
+                Start a Project ↗
+            </a>
+
+            <a href="#our-services" class="btn btn-secondary">
+                Explore Services
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+        <div class="hero-logo-container">
+
+            <img
+                src="{{ url_for('static', filename='images/Spectrix Labs Futuristic Blue Logo.png') }}"
+                alt="Spectrix Labs Technology"
+                class="hero-logo"
+            >
+
+        </div>
+
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICE OVERVIEW -->
+<section class="services" id="our-services">
+
+    <div class="section-heading">
+
+        <p>OUR EXPERTISE</p>
+
+        <h2>Technology Built Around Your Business.</h2>
+
+        <span>
+            Explore our services and discover how we can help
+            your business build, automate and secure its operations.
+        </span>
+
+    </div>
+
+    <div class="service-grid">
+
+        <!-- WEB DEVELOPMENT -->
+        <div class="service-card">
+
+            <span class="service-number">01 / WEB DEVELOPMENT</span>
+
+            <h3>Web Development</h3>
+
+            <p>
+                We design and develop professional digital
+                experiences that help businesses establish
+                their online presence and serve their customers.
+            </p>
+
+            <p><strong>What we deliver:</strong></p>
+
+            <ul class="service-list">
+                <li>Business and corporate websites</li>
+                <li>E-commerce platforms</li>
+                <li>Custom web applications</li>
+                <li>Responsive website design</li>
+                <li>Website maintenance and improvements</li>
+            </ul>
+
+            <a href="/contact">Discuss Your Project ↗</a>
+
+        </div>
+
+
+        <!-- AI AUTOMATION -->
+        <div class="service-card">
+
+            <span class="service-number">02 / AI AUTOMATION</span>
+
+            <h3>AI & Business Automation</h3>
+
+            <p>
+                We help businesses use artificial intelligence
+                and automation to reduce repetitive tasks,
+                improve customer experiences and work smarter.
+            </p>
+
+            <p><strong>What we deliver:</strong></p>
+
+            <ul class="service-list">
+                <li>AI-powered customer support chatbots</li>
+                <li>Automated customer enquiries</li>
+                <li>Business workflow automation</li>
+                <li>AI integrations with business applications</li>
+                <li>Automated notifications and reporting</li>
+            </ul>
+
+            <a href="/contact">Automate Your Business ↗</a>
+
+        </div>
+
+
+        <!-- PYTHON DEVELOPMENT -->
+        <div class="service-card">
+
+            <span class="service-number">03 / PYTHON DEVELOPMENT</span>
+
+            <h3>Python Development</h3>
+
+            <p>
+                We build custom software and backend systems
+                that help businesses manage information,
+                connect applications and improve operations.
+            </p>
+
+            <p><strong>What we deliver:</strong></p>
+
+            <ul class="service-list">
+                <li>Custom Python applications</li>
+                <li>Backend development with Flask</li>
+                <li>REST API development and integration</li>
+                <li>Database-driven applications</li>
+                <li>Python scripts and automation tools</li>
+            </ul>
+
+            <a href="/contact">Build Your Software ↗</a>
+
+        </div>
+
+
+        <!-- CYBERSECURITY -->
+        <div class="service-card">
+
+            <span class="service-number">04 / CYBERSECURITY</span>
+
+            <h3>Cybersecurity</h3>
+
+            <p>
+                We apply security-focused development practices
+                and practical application security techniques
+                to help protect digital systems.
+            </p>
+
+            <p><strong>What we deliver:</strong></p>
+
+            <ul class="service-list">
+                <li>Web application security reviews</li>
+                <li>Basic vulnerability assessments</li>
+                <li>Secure authentication implementation</li>
+                <li>Security-focused code improvements</li>
+                <li>Application security best practices</li>
+            </ul>
+
+            <a href="/contact">Secure Your Application ↗</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- OUR PROCESS -->
+<section class="services process-section">
+
+    <div class="section-heading">
+
+        <p>HOW WE WORK</p>
+
+        <h2>A Clear Process. Better Results.</h2>
+
+        <span>
+            Every project follows a thoughtful process
+            designed to turn ideas into useful solutions.
+        </span>
+
+    </div>
+
+    <div class="service-grid">
+
+        <div class="service-card">
+            <span class="service-number">01</span>
+            <h3>Discover</h3>
+            <p>We learn about your business, goals and challenges.</p>
+        </div>
+
+        <div class="service-card">
+            <span class="service-number">02</span>
+            <h3>Plan</h3>
+            <p>We define the right solution, features and project scope.</p>
+        </div>
+
+        <div class="service-card">
+            <span class="service-number">03</span>
+            <h3>Develop</h3>
+            <p>We build and test your solution with attention to quality.</p>
+        </div>
+
+        <div class="service-card">
+            <span class="service-number">04</span>
+            <h3>Deliver</h3>
+            <p>We deliver the project and help you move forward.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL CTA -->
+<section class="services cta-section">
+
+    <div class="section-heading">
+
+        <p>READY TO GET STARTED?</p>
+
+        <h2>Let's Build Something Great.</h2>
+
+        <span>
+            Tell us what you want to achieve.
+            We'll work with you to find the right digital solution.
+        </span>
+
+        <div class="hero-buttons cta-buttons">
+
+            <a href="/contact" class="btn btn-primary">
+                Discuss Your Project ↗
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

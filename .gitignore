@@ -1,0 +1,17 @@
+﻿.env
+.env.*
+!.env.example
+
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+spectrix-cleanup-backup-*/
+static-env-backup.txt
+
+instance/
+.pytest_cache/
+.mypy_cache/
+
+swiftroute-logistics/
