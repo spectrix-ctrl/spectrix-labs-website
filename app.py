@@ -16,6 +16,14 @@ app.secret_key = os.getenv("SECRET_KEY")
 if not app.secret_key:
     raise RuntimeError("SECRET_KEY is missing from .env")
 
+app.config.update(
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SECURE=os.getenv("COOKIE_SECURE", "False").lower() == "true",
+    MAX_CONTENT_LENGTH=2 * 1024 * 1024,
+    TRUSTED_HOSTS=["localhost", "127.0.0.1"],
+)
+
 csrf = CSRFProtect(app)
 
 app.jinja_env.globals["csrf_token"] = generate_csrf
