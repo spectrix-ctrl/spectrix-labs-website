@@ -1,8 +1,6 @@
 
 import os
-import smtplib
 
-from email.message import EmailMessage
 from dotenv import load_dotenv
 from flask import Flask, render_template, request, flash, redirect, url_for
 from flask_wtf.csrf import CSRFProtect, generate_csrf
@@ -60,6 +58,7 @@ def portfolio():
 
 
 
+
 @app.route("/contact", methods=["GET", "POST"])
 def contact():
     if request.method == "POST":
@@ -83,43 +82,65 @@ def contact():
             flash("Please check your entries and try again.", "error")
             return redirect(url_for("contact"))
 
-        mail_username = os.getenv("MAIL_USERNAME")
-        mail_password = os.getenv("MAIL_PASSWORD")
+        api_key = os.getenv("RESEND_API_KEY")
 
-        if not mail_username or not mail_password:
+        if not api_key:
             flash("Email service is not configured yet.", "error")
             return redirect(url_for("contact"))
 
-        msg = EmailMessage()
-        msg["Subject"] = f"Website Enquiry: {subject}"
-        msg["From"] = mail_username
-        msg["To"] = mail_username
-        msg["Reply-To"] = email
+        import json
+        import urllib.request
+        import urllib.error
 
-        msg.set_content(
-            f"""
-New enquiry from the Spectrix Labs website.
-
-Name: {name}
-Email: {email}
-Subject: {subject}
-
-Message:
-{message}
-"""
-        )
+        email_data = {
+            "from": "Spectrix Labs <contact@mail.spectrixlabs.site>",
+            "to": ["spectrixlabs@gmail.com"],
+            "reply_to": email,
+            "subject": f"Website Enquiry: {subject}",
+            "text": (
+                "New enquiry from the Spectrix Labs website.\n\n"
+                f"Name: {name}\n"
+                f"Email: {email}\n"
+                f"Subject: {subject}\n\n"
+                f"Message:\n{message}"
+            )
+        }
 
         try:
-            with smtplib.SMTP("smtp.gmail.com", 587, timeout=20) as server:
-                server.starttls()
-                server.login(mail_username, mail_password)
-                server.send_message(msg)
+            req = urllib.request.Request(
+                "https://api.resend.com/emails",
+                data=json.dumps(email_data).encode("utf-8"),
+                headers={
+                    "Authorization": f"Bearer {api_key}",
+                    "Content-Type": "application/json"
+                },
+                method="POST"
+            )
 
-            flash("Thank you! Your enquiry has been sent successfully.", "success")
+            with urllib.request.urlopen(req, timeout=20) as response:
+                if response.status not in (200, 201):
+                    raise RuntimeError("Resend email request failed.")
+
+            flash(
+                "Thank you! Your enquiry has been sent successfully.",
+                "success"
+            )
+
+        except urllib.error.HTTPError as error:
+            app.logger.error(
+                "Resend API returned HTTP %s.", error.code
+            )
+            flash(
+                "Sorry, we could not send your message. Please try WhatsApp.",
+                "error"
+            )
 
         except Exception:
             app.logger.exception("Contact form email delivery failed.")
-            flash("Sorry, we could not send your message. Please try WhatsApp.", "error")
+            flash(
+                "Sorry, we could not send your message. Please try WhatsApp.",
+                "error"
+            )
 
         return redirect(url_for("contact"))
 
